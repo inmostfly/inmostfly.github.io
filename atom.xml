@@ -1,331 +1,170 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <author>
-    <name>inmost</name>
-  </author>
-  <generator uri="https://hexo.io/">Hexo</generator>
   <id>https://inmostflyyy.xin/</id>
-  <link href="https://inmostflyyy.xin/" rel="alternate"/>
+  <title>inmost&apos;s blog</title>
+  <subtitle>技术分享与随笔</subtitle>
+  <author><name>inmost</name></author>
   <link href="https://inmostflyyy.xin/atom.xml" rel="self"/>
-  <rights>All rights reserved 2026, inmost</rights>
-  <subtitle>inmostsama</subtitle>
-  <title>inmost's blog</title>
-  <updated>2026-09-22T12:53:10.512Z</updated>
+  <link href="https://inmostflyyy.xin/"/>
+  <updated>2026-09-22T12:53:10.000Z</updated>
   <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="体悟" scheme="https://inmostflyyy.xin/categories/%E4%BD%93%E6%82%9F/"/>
-    <category term="随笔" scheme="https://inmostflyyy.xin/tags/%E9%9A%8F%E7%AC%94/"/>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <category term="人工智能" scheme="https://inmostflyyy.xin/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"/>
-    <id>https://inmostflyyy.xin/2026/09/19/%E7%A7%91%E7%A0%94%E6%9C%89%E6%84%9F%E7%A2%8E%E7%A2%8E%E5%BF%B5/</id>
-    <link href="https://inmostflyyy.xin/2026/09/19/%E7%A7%91%E7%A0%94%E6%9C%89%E6%84%9F%E7%A2%8E%E7%A2%8E%E5%BF%B5/"/>
-    <published>2026-09-19T04:03:36.834Z</published>
-    <summary>
-      <![CDATA[<h1 id="碎碎念"><a href="#碎碎念" class="headerlink" title="碎碎念"></a>碎碎念</h1><p>正式（也许算得上正式吧）走入科研后才发现人工智能的局限性；新领域中其只能起到简单公式推导或者代码写作功能，让其对性能进行网上无参照的优化方案时便出现了严重的幻觉  </p>]]>
-    </summary>
-    <title>科研有感碎碎念</title>
-    <updated>2026-09-22T12:53:10.512Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="工具" scheme="https://inmostflyyy.xin/categories/%E5%B7%A5%E5%85%B7/"/>
-    <category term="随笔" scheme="https://inmostflyyy.xin/tags/%E9%9A%8F%E7%AC%94/"/>
-    <id>https://inmostflyyy.xin/2026/08/18/wechat_astrbot/</id>
-    <link href="https://inmostflyyy.xin/2026/08/18/wechat_astrbot/"/>
-    <published>2026-08-18T08:13:52.134Z</published>
-    <summary>
-      <![CDATA[<h1 id="Wechat-astrbot"><a href="#Wechat-astrbot" class="headerlink" title="Wechat_astrbot"></a><a href="https://github.com/inmostfly/wechat_astrbot">Wechat_astrbot</a></h1><p>基于微信openclaw-weixin接口，接入多个mcp实现的轻量化微信助手。</p>]]>
-    </summary>
-    <title>wechat_astrbot</title>
-    <updated>2026-08-18T08:33:11.136Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <id>https://inmostflyyy.xin/2026/07/15/%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/</id>
-    <link href="https://inmostflyyy.xin/2026/07/15/%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/"/>
-    <published>2026-07-15T13:55:24.849Z</published>
-    <summary>
-      <![CDATA[<p>集成学习通过构建并结合多个学习器来完成学习任务，常可获得比单一学习器显著优越的泛化性能。本章讨论Boosting、Bagging两大流派、随机森林、结合策略与多样性度量。</p>]]>
-    </summary>
-    <title>集成学习</title>
-    <updated>2026-07-15T14:09:16.665Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <id>https://inmostflyyy.xin/2026/07/15/%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%88%86%E7%B1%BB%E5%99%A8/</id>
-    <link href="https://inmostflyyy.xin/2026/07/15/%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%88%86%E7%B1%BB%E5%99%A8/"/>
-    <published>2026-07-15T13:51:28.854Z</published>
-    <summary>
-      <![CDATA[<p>贝叶斯分类器是一类基于贝叶斯定理的概率分类方法。它从概率视角出发，通过先验知识和观测数据推断后验概率，进而做出最优分类决策。本章从贝叶斯决策论出发，逐步引出朴素贝叶斯、半朴素贝叶斯、贝叶斯网和EM算法。</p>]]>
-    </summary>
-    <title>贝叶斯分类器</title>
-    <updated>2026-07-15T14:18:26.913Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <id>https://inmostflyyy.xin/2026/07/11/%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA/</id>
-    <link href="https://inmostflyyy.xin/2026/07/11/%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA/"/>
-    <published>2026-07-11T10:26:20.641Z</published>
-    <summary>
-      <![CDATA[<p>支持向量机（Support Vector Machine, SVM）是一种基于统计学习理论的监督学习算法，主要用于二分类问题（也可扩展至多分类和回归）。它的核心优化目标是在特征空间中寻找一个能够将不同类别样本完全分开，且间隔（Margin）最大的超平面。</p>]]>
-    </summary>
-    <title>支持向量机</title>
-    <updated>2026-07-16T02:26:10.003Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <id>https://inmostflyyy.xin/2026/07/10/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/</id>
-    <link href="https://inmostflyyy.xin/2026/07/10/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/"/>
-    <published>2026-07-10T08:24:59.507Z</published>
-    <summary>
-      <![CDATA[<p>神经网络相关学习笔记<br>]]>
-    </summary>
-    <title>神经网络</title>
-    <updated>2026-07-10T17:26:30.900Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <category term="数学" scheme="https://inmostflyyy.xin/tags/%E6%95%B0%E5%AD%A6/"/>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <id>https://inmostflyyy.xin/2026/07/05/%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/</id>
-    <link href="https://inmostflyyy.xin/2026/07/05/%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/"/>
-    <published>2026-07-05T14:22:03.914Z</published>
-    <summary>
-      <![CDATA[<p>本章重点讨论线性模型在机器学习中的运用<br>]]>
-    </summary>
-    <title>线性模型</title>
-    <updated>2026-07-15T14:24:49.426Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <id>https://inmostflyyy.xin/2026/07/02/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/</id>
-    <link href="https://inmostflyyy.xin/2026/07/02/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"/>
-    <published>2026-07-02T12:00:34.506Z</published>
-    <summary>
-      <![CDATA[<p>训练过程中，我们必然需要相应的指标来表明当前模型质量以继续提高模型质量。</p>]]>
-    </summary>
-    <title>模型评估</title>
-    <updated>2026-08-18T08:38:42.531Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <category term="机器学习" scheme="https://inmostflyyy.xin/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    <id>https://inmostflyyy.xin/2026/07/02/%E8%81%9A%E7%B1%BB%E5%AD%A6%E4%B9%A0/</id>
-    <link href="https://inmostflyyy.xin/2026/07/02/%E8%81%9A%E7%B1%BB%E5%AD%A6%E4%B9%A0/"/>
-    <published>2026-07-02T03:44:22.048Z</published>
-    <summary>
-      <![CDATA[<p>聚类是无监督学习的核心任务，目标是将数据集中的样本划分为若干个通常不相交的子集（簇），使得同一簇内样本尽可能相似、不同簇间样本尽可能不同。本章从距离度量出发，逐步讨论原型聚类、密度聚类和层次聚类三大范式。</p>]]>
-    </summary>
-    <title>聚类</title>
-    <updated>2026-07-15T14:08:13.603Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="算法" scheme="https://inmostflyyy.xin/categories/%E7%AE%97%E6%B3%95/"/>
-    <category term="HTTPS" scheme="https://inmostflyyy.xin/tags/HTTPS/"/>
-    <category term="WebSocket" scheme="https://inmostflyyy.xin/tags/WebSocket/"/>
-    <category term="Web" scheme="https://inmostflyyy.xin/tags/Web/"/>
-    <id>https://inmostflyyy.xin/2026/04/25/Web%E4%B8%8EAPI/</id>
-    <link href="https://inmostflyyy.xin/2026/04/25/Web%E4%B8%8EAPI/"/>
-    <published>2026-04-25T14:10:21.000Z</published>
-    <summary>
-      <![CDATA[<h2 id="Web与API调用相关学习笔记"><a href="#Web与API调用相关学习笔记" class="headerlink" title="Web与API调用相关学习笔记"></a>Web与API调用相关学习笔记</h2>]]>
-    </summary>
-    <title>Web与API</title>
-    <updated>2026-07-02T10:04:20.515Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="算法" scheme="https://inmostflyyy.xin/categories/%E7%AE%97%E6%B3%95/"/>
-    <category term="随笔" scheme="https://inmostflyyy.xin/tags/%E9%9A%8F%E7%AC%94/"/>
-    <id>https://inmostflyyy.xin/2026/04/03/%E8%93%9D%E6%A1%A5%E5%8D%81%E6%97%A5/</id>
-    <link href="https://inmostflyyy.xin/2026/04/03/%E8%93%9D%E6%A1%A5%E5%8D%81%E6%97%A5/"/>
-    <published>2026-04-03T07:35:04.000Z</published>
-    <summary>
-      <![CDATA[<p>在于队友的聊天中偶然发现很多人并不了解OI赛制是什么，故有此文。  </p>]]>
-    </summary>
-    <title>蓝桥十日</title>
-    <updated>2026-05-16T13:22:44.984Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="体悟" scheme="https://inmostflyyy.xin/categories/%E4%BD%93%E6%82%9F/"/>
-    <category term="随笔" scheme="https://inmostflyyy.xin/tags/%E9%9A%8F%E7%AC%94/"/>
-    <id>https://inmostflyyy.xin/2026/03/22/%E9%A6%96%E6%AC%A1%E5%9B%A2%E9%98%9F%E8%B5%9B%E5%9B%9E%E9%A1%BE/</id>
-    <link href="https://inmostflyyy.xin/2026/03/22/%E9%A6%96%E6%AC%A1%E5%9B%A2%E9%98%9F%E8%B5%9B%E5%9B%9E%E9%A1%BE/"/>
-    <published>2026-03-22T14:53:15.000Z</published>
-    <summary>
-      <![CDATA[<p>浪潮完赛，杜神太强了最后20min成功冲出全场唯二的D题（<font color=orange>%%%</font>),最后rank8极限一等奖，这次总归没有遗憾离场。</p>]]>
-    </summary>
-    <title>首次团队赛回顾</title>
-    <updated>2026-04-03T09:06:22.830Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="算法" scheme="https://inmostflyyy.xin/categories/%E7%AE%97%E6%B3%95/"/>
-    <category term="并查集" scheme="https://inmostflyyy.xin/tags/%E5%B9%B6%E6%9F%A5%E9%9B%86/"/>
-    <id>https://inmostflyyy.xin/2026/03/16/%E5%B9%B6%E6%9F%A5%E9%9B%86/</id>
-    <link href="https://inmostflyyy.xin/2026/03/16/%E5%B9%B6%E6%9F%A5%E9%9B%86/"/>
-    <published>2026-03-16T08:28:34.000Z</published>
-    <summary>
-      <![CDATA[<h2 id="并查集"><a href="#并查集" class="headerlink" title="并查集"></a>并查集</h2><p>青春猪头少年不会在赛时被并查集少一次遍历卡165min遗憾退场</p>]]>
-    </summary>
-    <title>并查集</title>
-    <updated>2026-03-16T09:49:06.520Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="算法" scheme="https://inmostflyyy.xin/categories/%E7%AE%97%E6%B3%95/"/>
-    <category term="树" scheme="https://inmostflyyy.xin/tags/%E6%A0%91/"/>
-    <category term="字符串" scheme="https://inmostflyyy.xin/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/"/>
-    <id>https://inmostflyyy.xin/2026/03/12/%E5%AD%97%E5%85%B8%E6%A0%91/</id>
-    <link href="https://inmostflyyy.xin/2026/03/12/%E5%AD%97%E5%85%B8%E6%A0%91/"/>
-    <published>2026-03-12T12:52:35.000Z</published>
-    <summary>
-      <![CDATA[<p>字符串的处理方式极多，字典树便是其中一种</p>]]>
-    </summary>
-    <title>字典树</title>
-    <updated>2026-03-20T09:31:58.161Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="算法" scheme="https://inmostflyyy.xin/categories/%E7%AE%97%E6%B3%95/"/>
-    <category term="动态规划" scheme="https://inmostflyyy.xin/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/"/>
-    <category term="背包" scheme="https://inmostflyyy.xin/tags/%E8%83%8C%E5%8C%85/"/>
-    <id>https://inmostflyyy.xin/2026/03/08/%E8%83%8C%E5%8C%85%E9%97%AE%E9%A2%98/</id>
-    <link href="https://inmostflyyy.xin/2026/03/08/%E8%83%8C%E5%8C%85%E9%97%AE%E9%A2%98/"/>
-    <published>2026-03-08T04:33:25.000Z</published>
-    <summary>
-      <![CDATA[<p>搁置已久，今天来简单讨论下背包的基础性问题<br>]]>
-    </summary>
-    <title>背包问题</title>
-    <updated>2026-05-09T05:30:07.639Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="算法" scheme="https://inmostflyyy.xin/categories/%E7%AE%97%E6%B3%95/"/>
-    <category term="数论" scheme="https://inmostflyyy.xin/tags/%E6%95%B0%E8%AE%BA/"/>
-    <category term="数学" scheme="https://inmostflyyy.xin/tags/%E6%95%B0%E5%AD%A6/"/>
-    <id>https://inmostflyyy.xin/2026/03/06/gcd%E5%8F%8A%E5%85%B6%E6%89%A9%E5%B1%95/</id>
-    <link href="https://inmostflyyy.xin/2026/03/06/gcd%E5%8F%8A%E5%85%B6%E6%89%A9%E5%B1%95/"/>
-    <published>2026-03-05T16:57:03.000Z</published>
-    <summary>
-      <![CDATA[<h2 id="gcd运算严格满足结合率"><a href="#gcd运算严格满足结合率" class="headerlink" title="gcd运算严格满足结合率"></a>gcd运算严格满足结合率</h2><p>即有 $\gcd(a,b,c) = \gcd(\gcd(a,b),c) = \gcd(a,\gcd(b,c))$</p>]]>
-    </summary>
-    <title>gcd及其扩展</title>
-    <updated>2026-03-07T04:43:43.088Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="算法" scheme="https://inmostflyyy.xin/categories/%E7%AE%97%E6%B3%95/"/>
-    <category term="筛" scheme="https://inmostflyyy.xin/tags/%E7%AD%9B/"/>
-    <category term="动态规划" scheme="https://inmostflyyy.xin/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/"/>
-    <id>https://inmostflyyy.xin/2026/02/26/%E6%AC%A7%E6%8B%89%E7%AD%9B/</id>
-    <link href="https://inmostflyyy.xin/2026/02/26/%E6%AC%A7%E6%8B%89%E7%AD%9B/"/>
-    <published>2026-02-26T15:50:26.000Z</published>
-    <summary>
-      <![CDATA[<h2 id="欧拉筛"><a href="#欧拉筛" class="headerlink" title="欧拉筛"></a><a href="https://codeforces.com/contest/2200/problem/E">欧拉筛</a></h2><p>于CF1080_E题遇到对欧拉筛的活用，从新总结用法及原理</p>]]>
-    </summary>
-    <title>欧拉筛！</title>
-    <updated>2026-05-08T09:59:59.778Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="笔记" scheme="https://inmostflyyy.xin/categories/%E7%AC%94%E8%AE%B0/"/>
-    <category term="前端" scheme="https://inmostflyyy.xin/tags/%E5%89%8D%E7%AB%AF/"/>
-    <category term="JavaScript" scheme="https://inmostflyyy.xin/tags/JavaScript/"/>
-    <category term="HTML" scheme="https://inmostflyyy.xin/tags/HTML/"/>
-    <category term="CSS" scheme="https://inmostflyyy.xin/tags/CSS/"/>
-    <id>https://inmostflyyy.xin/2026/02/26/JavaScript/</id>
-    <link href="https://inmostflyyy.xin/2026/02/26/JavaScript/"/>
-    <published>2026-02-26T07:31:36.000Z</published>
-    <summary>
-      <![CDATA[<p>前端学习笔记，HTML,CSS,JavaScript三者协同构成网页</p>]]>
-    </summary>
-    <title>JavaScript</title>
-    <updated>2026-02-26T15:23:16.402Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="题解" scheme="https://inmostflyyy.xin/categories/%E9%A2%98%E8%A7%A3/"/>
-    <category term="二分" scheme="https://inmostflyyy.xin/tags/%E4%BA%8C%E5%88%86/"/>
-    <category term="模拟" scheme="https://inmostflyyy.xin/tags/%E6%A8%A1%E6%8B%9F/"/>
-    <category term="排序" scheme="https://inmostflyyy.xin/tags/%E6%8E%92%E5%BA%8F/"/>
-    <category term="博弈论" scheme="https://inmostflyyy.xin/tags/%E5%8D%9A%E5%BC%88%E8%AE%BA/"/>
-    <category term="数论" scheme="https://inmostflyyy.xin/tags/%E6%95%B0%E8%AE%BA/"/>
-    <category term="分治" scheme="https://inmostflyyy.xin/tags/%E5%88%86%E6%B2%BB/"/>
-    <id>https://inmostflyyy.xin/2026/02/16/CF1079_Div2/</id>
-    <link href="https://inmostflyyy.xin/2026/02/16/CF1079_Div2/"/>
-    <published>2026-02-16T07:55:59.000Z</published>
-    <summary>
-      <![CDATA[<h2 id="CF1079-题解"><a href="#CF1079-题解" class="headerlink" title="CF1079 题解"></a><a href="https://codeforces.com/contest/2197">CF1079</a> 题解</h2><p>文中主要包括如下考点（CF题目做法灵活，只叙述自己赛时做法）<br>二分 模拟 排序 博弈论 数论 分治  </p>]]>
-    </summary>
-    <title>CF1079_Div2</title>
-    <updated>2026-03-05T05:08:33.839Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>inmost</name>
-    </author>
-    <category term="体悟" scheme="https://inmostflyyy.xin/categories/%E4%BD%93%E6%82%9F/"/>
-    <category term="随笔" scheme="https://inmostflyyy.xin/tags/%E9%9A%8F%E7%AC%94/"/>
-    <id>https://inmostflyyy.xin/2026/02/11/%E6%96%B0%E7%9A%84%E5%BC%80%E5%A7%8B/</id>
-    <link href="https://inmostflyyy.xin/2026/02/11/%E6%96%B0%E7%9A%84%E5%BC%80%E5%A7%8B/"/>
-    <published>2026-02-11T00:49:58.000Z</published>
-    <summary>
-      <![CDATA[<h2 id="谨以此贴，记录生活与工作"><a href="#谨以此贴，记录生活与工作" class="headerlink" title="谨以此贴，记录生活与工作"></a>谨以此贴，记录生活与工作</h2><h3 id="我为什么会想起来写博客"><a]]>
-    </summary>
-    <title>新的开始!!!</title>
-    <updated>2026-02-26T07:30:20.103Z</updated>
-  </entry>
+      <title>科研有感碎碎念</title>
+      <id>https://inmostflyyy.xin/2026/09/19/%E7%A7%91%E7%A0%94%E6%9C%89%E6%84%9F%E7%A2%8E%E7%A2%8E%E5%BF%B5/</id>
+      <link href="https://inmostflyyy.xin/blog/%E7%A7%91%E7%A0%94%E6%9C%89%E6%84%9F%E7%A2%8E%E7%A2%8E%E5%BF%B5/"/>
+      <published>2026-09-19T04:03:36.000Z</published>
+      <updated>2026-09-22T12:53:10.000Z</updated>
+      <summary>正式（也许算得上正式吧）走入科研后才发现人工智能的局限性；新领域中其只能起到简单公式推导或者代码写作功能，让其对性能进行网上无参照的优化方案时便出现了严重的幻觉</summary>
+    </entry>
+<entry>
+      <title>wechat_astrbot</title>
+      <id>https://inmostflyyy.xin/2026/08/18/wechat_astrbot/</id>
+      <link href="https://inmostflyyy.xin/blog/wechat_astrbot/"/>
+      <published>2026-08-18T08:13:52.000Z</published>
+      <updated>2026-08-18T08:13:52.000Z</updated>
+      <summary>基于微信openclaw-weixin接口，接入多个mcp实现的轻量化微信助手。</summary>
+    </entry>
+<entry>
+      <title>集成学习</title>
+      <id>https://inmostflyyy.xin/2026/07/15/%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/</id>
+      <link href="https://inmostflyyy.xin/blog/%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/"/>
+      <published>2026-07-15T13:55:24.000Z</published>
+      <updated>2026-07-15T13:55:24.000Z</updated>
+      <summary>集成学习通过构建并结合多个学习器来完成学习任务，常可获得比单一学习器显著优越的泛化性能。本章讨论Boosting、Bagging两大流派、随机森林、结合策略与多样性度量。</summary>
+    </entry>
+<entry>
+      <title>贝叶斯分类器</title>
+      <id>https://inmostflyyy.xin/2026/07/15/%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%88%86%E7%B1%BB%E5%99%A8/</id>
+      <link href="https://inmostflyyy.xin/blog/%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%88%86%E7%B1%BB%E5%99%A8/"/>
+      <published>2026-07-15T13:51:28.000Z</published>
+      <updated>2026-07-15T13:51:28.000Z</updated>
+      <summary>贝叶斯分类器是一类基于贝叶斯定理的概率分类方法。它从概率视角出发，通过先验知识和观测数据推断后验概率，进而做出最优分类决策。本章从贝叶斯决策论出发，逐步引出朴素贝叶斯、半朴素贝叶斯、贝叶斯网和EM算法。</summary>
+    </entry>
+<entry>
+      <title>支持向量机</title>
+      <id>https://inmostflyyy.xin/2026/07/11/%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA/</id>
+      <link href="https://inmostflyyy.xin/blog/%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA/"/>
+      <published>2026-07-11T10:26:20.000Z</published>
+      <updated>2026-07-16T02:26:10.000Z</updated>
+      <summary>支持向量机（Support Vector Machine, SVM）是一种基于统计学习理论的监督学习算法，主要用于二分类问题（也可扩展至多分类和回归）。它的核心优化目标是在特征空间中寻找一个能够将不同类别样本完全分开，且间隔（Margin）最…</summary>
+    </entry>
+<entry>
+      <title>神经网络</title>
+      <id>https://inmostflyyy.xin/2026/07/10/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/</id>
+      <link href="https://inmostflyyy.xin/blog/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/"/>
+      <published>2026-07-10T08:24:59.000Z</published>
+      <updated>2026-07-10T08:24:59.000Z</updated>
+      <summary>神经网络相关学习笔记</summary>
+    </entry>
+<entry>
+      <title>线性模型</title>
+      <id>https://inmostflyyy.xin/2026/07/05/%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/</id>
+      <link href="https://inmostflyyy.xin/blog/%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/"/>
+      <published>2026-07-05T14:22:03.000Z</published>
+      <updated>2026-07-15T14:24:49.000Z</updated>
+      <summary>本章重点讨论线性模型在机器学习中的运用</summary>
+    </entry>
+<entry>
+      <title>模型评估</title>
+      <id>https://inmostflyyy.xin/2026/07/02/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/</id>
+      <link href="https://inmostflyyy.xin/blog/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"/>
+      <published>2026-07-02T12:00:34.000Z</published>
+      <updated>2026-08-18T08:38:42.000Z</updated>
+      <summary>训练过程中，我们必然需要相应的指标来表明当前模型质量以继续提高模型质量。</summary>
+    </entry>
+<entry>
+      <title>聚类</title>
+      <id>https://inmostflyyy.xin/2026/07/02/%E8%81%9A%E7%B1%BB%E5%AD%A6%E4%B9%A0/</id>
+      <link href="https://inmostflyyy.xin/blog/%E8%81%9A%E7%B1%BB%E5%AD%A6%E4%B9%A0/"/>
+      <published>2026-07-02T03:44:22.000Z</published>
+      <updated>2026-07-15T14:08:13.000Z</updated>
+      <summary>聚类是无监督学习的核心任务，目标是将数据集中的样本划分为若干个通常不相交的子集（簇），使得同一簇内样本尽可能相似、不同簇间样本尽可能不同。本章从距离度量出发，逐步讨论原型聚类、密度聚类和层次聚类三大范式。</summary>
+    </entry>
+<entry>
+      <title>Web与API</title>
+      <id>https://inmostflyyy.xin/2026/04/25/Web%E4%B8%8EAPI/</id>
+      <link href="https://inmostflyyy.xin/blog/web%E4%B8%8Eapi/"/>
+      <published>2026-04-25T14:10:21.000Z</published>
+      <updated>2026-07-02T10:04:20.000Z</updated>
+      <summary>Web与API</summary>
+    </entry>
+<entry>
+      <title>蓝桥十日</title>
+      <id>https://inmostflyyy.xin/2026/04/03/%E8%93%9D%E6%A1%A5%E5%8D%81%E6%97%A5/</id>
+      <link href="https://inmostflyyy.xin/blog/%E8%93%9D%E6%A1%A5%E5%8D%81%E6%97%A5/"/>
+      <published>2026-04-03T07:35:04.000Z</published>
+      <updated>2026-05-16T13:22:44.000Z</updated>
+      <summary>在于队友的聊天中偶然发现很多人并不了解OI赛制是什么，故有此文。</summary>
+    </entry>
+<entry>
+      <title>首次团队赛回顾</title>
+      <id>https://inmostflyyy.xin/2026/03/22/%E9%A6%96%E6%AC%A1%E5%9B%A2%E9%98%9F%E8%B5%9B%E5%9B%9E%E9%A1%BE/</id>
+      <link href="https://inmostflyyy.xin/blog/%E9%A6%96%E6%AC%A1%E5%9B%A2%E9%98%9F%E8%B5%9B%E5%9B%9E%E9%A1%BE/"/>
+      <published>2026-03-22T14:53:15.000Z</published>
+      <updated>2026-04-03T09:06:22.000Z</updated>
+      <summary>浪潮完赛，杜神太强了最后20min成功冲出全场唯二的D题（%%%),最后rank8极限一等奖，这次总归没有遗憾离场。</summary>
+    </entry>
+<entry>
+      <title>并查集</title>
+      <id>https://inmostflyyy.xin/2026/03/16/%E5%B9%B6%E6%9F%A5%E9%9B%86/</id>
+      <link href="https://inmostflyyy.xin/blog/%E5%B9%B6%E6%9F%A5%E9%9B%86/"/>
+      <published>2026-03-16T08:28:34.000Z</published>
+      <updated>2026-03-16T08:28:34.000Z</updated>
+      <summary>青春猪头少年不会在赛时被并查集少一次遍历卡165min遗憾退场</summary>
+    </entry>
+<entry>
+      <title>字典树</title>
+      <id>https://inmostflyyy.xin/2026/03/12/%E5%AD%97%E5%85%B8%E6%A0%91/</id>
+      <link href="https://inmostflyyy.xin/blog/%E5%AD%97%E5%85%B8%E6%A0%91/"/>
+      <published>2026-03-12T12:52:35.000Z</published>
+      <updated>2026-03-20T09:31:58.000Z</updated>
+      <summary>字符串的处理方式极多，字典树便是其中一种</summary>
+    </entry>
+<entry>
+      <title>背包问题</title>
+      <id>https://inmostflyyy.xin/2026/03/08/%E8%83%8C%E5%8C%85%E9%97%AE%E9%A2%98/</id>
+      <link href="https://inmostflyyy.xin/blog/%E8%83%8C%E5%8C%85%E9%97%AE%E9%A2%98/"/>
+      <published>2026-03-08T04:33:25.000Z</published>
+      <updated>2026-05-09T05:30:07.000Z</updated>
+      <summary>搁置已久，今天来简单讨论下背包的基础性问题</summary>
+    </entry>
+<entry>
+      <title>gcd及其扩展</title>
+      <id>https://inmostflyyy.xin/2026/03/06/gcd%E5%8F%8A%E5%85%B6%E6%89%A9%E5%B1%95/</id>
+      <link href="https://inmostflyyy.xin/blog/gcd%E5%8F%8A%E5%85%B6%E6%89%A9%E5%B1%95/"/>
+      <published>2026-03-05T16:57:03.000Z</published>
+      <updated>2026-03-07T04:43:43.000Z</updated>
+      <summary>即有 $\gcd(a,b,c) = \gcd(\gcd(a,b),c) = \gcd(a,\gcd(b,c))$</summary>
+    </entry>
+<entry>
+      <title>欧拉筛！</title>
+      <id>https://inmostflyyy.xin/2026/02/26/%E6%AC%A7%E6%8B%89%E7%AD%9B/</id>
+      <link href="https://inmostflyyy.xin/blog/%E6%AC%A7%E6%8B%89%E7%AD%9B/"/>
+      <published>2026-02-26T15:50:26.000Z</published>
+      <updated>2026-05-08T09:59:59.000Z</updated>
+      <summary>于CF1080_E题遇到对欧拉筛的活用，从新总结用法及原理</summary>
+    </entry>
+<entry>
+      <title>JavaScript</title>
+      <id>https://inmostflyyy.xin/2026/02/26/JavaScript/</id>
+      <link href="https://inmostflyyy.xin/blog/javascript/"/>
+      <published>2026-02-26T07:31:36.000Z</published>
+      <updated>2026-02-26T07:31:36.000Z</updated>
+      <summary>前端学习笔记，HTML,CSS,JavaScript三者协同构成网页</summary>
+    </entry>
+<entry>
+      <title>CF1079_Div2</title>
+      <id>https://inmostflyyy.xin/2026/02/16/CF1079_Div2/</id>
+      <link href="https://inmostflyyy.xin/blog/cf1079_div2/"/>
+      <published>2026-02-16T07:55:59.000Z</published>
+      <updated>2026-03-05T05:08:33.000Z</updated>
+      <summary>文中主要包括如下考点（CF题目做法灵活，只叙述自己赛时做法）二分 模拟 排序 博弈论 数论 分治</summary>
+    </entry>
+<entry>
+      <title>新的开始!!!</title>
+      <id>https://inmostflyyy.xin/2026/02/11/%E6%96%B0%E7%9A%84%E5%BC%80%E5%A7%8B/</id>
+      <link href="https://inmostflyyy.xin/blog/%E6%96%B0%E7%9A%84%E5%BC%80%E5%A7%8B/"/>
+      <published>2026-02-11T00:49:58.000Z</published>
+      <updated>2026-02-26T07:30:20.000Z</updated>
+      <summary>新的开始!!!</summary>
+    </entry>
 </feed>
