@@ -1,1 +1,0 @@
-import{c as r}from"./site.config.CDEdvrYK.js";const{quote:n}=r.integ;class o extends HTMLElement{constructor(){super()}render(t){const e=this.querySelector("#quote-sentence");e&&(e.innerText=t)}connectedCallback(){if(!n)return;const t=new Function("return "+n.target)();fetch(n.server).then(e=>e.json()).then(e=>this.render(t(e)))}}customElements.define("quote-component",o);
