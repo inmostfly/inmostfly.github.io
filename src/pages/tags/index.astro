@@ -1,0 +1,24 @@
+---
+import PageLayout from '@/layouts/BaseLayout.astro'
+import { getBlogCollection, getUniqueTagsWithCount } from '@/server'
+import { getLocale, localPath, messages, taxonomyName } from '@/utils/locale'
+
+const locale = getLocale(Astro.currentLocale)
+const t = messages(locale)
+const tags = getUniqueTagsWithCount(await getBlogCollection())
+---
+
+<PageLayout meta={{ title: t.tags }}>
+  <main id='content' class='animate mt-10'>
+    <h1 class='mb-7 text-3xl font-semibold'>{t.tags}</h1>
+    <ul class='flex flex-wrap gap-3'>
+      {tags.map(([tag, count]) => (
+        <li>
+          <a class='inline-flex items-center gap-2 rounded-full border border-border bg-muted/40 px-4 py-2 hover:bg-muted' href={localPath(locale, `/tags/${encodeURIComponent(tag)}/`)}>
+            <span>{taxonomyName(locale, tag)}</span><span class='text-sm text-muted-foreground'>{count}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</PageLayout>

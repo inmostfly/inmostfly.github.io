@@ -1,0 +1,32 @@
+---
+import CommonPage from '@/layouts/CommonPage.astro'
+import FriendList from '@/components/links/FriendList.astro'
+import friendsData from '@/public/links.json'
+import config, { integ } from '@/site-config'
+import { getLocale, localPath, messages } from '@/utils/locale'
+
+const locale = getLocale(Astro.currentLocale)
+const t = messages(locale)
+const englishLabels = new Map([['名称', 'Name'], ['简介', 'Description'], ['网址', 'Website'], ['头像', 'Avatar']])
+const headings = [
+  { depth: 2, slug: 'friends', text: t.friendLinks },
+  { depth: 2, slug: 'apply', text: t.exchangeLinks }
+]
+---
+
+<CommonPage title={t.links} {headings}>
+  <h2 id='friends'>{t.friendLinks}</h2>
+  {friendsData.friends.map(list => <FriendList {list} />)}
+
+  <h2 id='apply'>{t.exchangeLinks}</h2>
+  {locale === 'en' ? (
+    <p>If you’d like to exchange links, see the <a href={localPath(locale, '/about/')}>About page</a> for my contact details.</p>
+  ) : (
+    <p>欢迎认识新的朋友，你可以在<a href={localPath(locale, '/about/')}>关于页面</a>找到我的联系方式。</p>
+  )}
+  <dl class='grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-xl border p-4'>
+    {integ.links?.applyTip?.map(({ name, val }) => (
+      <><dt class='text-muted-foreground'>{locale === 'en' ? englishLabels.get(name) ?? name : name}</dt><dd class='m-0 break-all'>{locale === 'en' && name === '简介' ? config.description_en ?? val : val}</dd></>
+    ))}
+  </dl>
+</CommonPage>

@@ -1,0 +1,13 @@
+---
+import type { GetStaticPaths } from 'astro'
+import PostListingPage from '@/components/pages/PostListingPage.astro'
+import { tagPaths, type PostListingProps } from '@/utils/post-routes'
+
+export async function getStaticPaths({ paginate }: Parameters<GetStaticPaths>[0]) {
+  return tagPaths(paginate, 'zh')
+}
+
+type Props = PostListingProps
+---
+
+<PostListingPage kind='tag' {...Astro.props} />

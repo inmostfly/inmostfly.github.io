@@ -1,0 +1,90 @@
+---
+import type { MarkdownHeading } from 'astro'
+import { getPostSlug, type BlogPostEntry } from '@/server'
+import { getLocale, localPath, messages } from '@/utils/locale'
+
+// Plugin styles
+import 'katex/dist/katex.min.css'
+
+import { Comment, MediumZoom } from '@/components/advanced'
+import { ArticleBottom, Copyright, Hero, TOC } from '@/components/pages'
+import PageLayout from '@/layouts/ContentLayout.astro'
+import { integ } from '@/site-config'
+
+interface Props {
+  post: BlogPostEntry
+  posts: BlogPostEntry[]
+  headings: MarkdownHeading[]
+  remarkPluginFrontmatter: Record<string, unknown>
+}
+
+const {
+  post,
+  posts,
+  headings,
+  remarkPluginFrontmatter
+} = Astro.props
+const { id, data } = post
+const locale = getLocale(Astro.currentLocale)
+const t = messages(locale)
+const contentLanguage = post.collection === 'blogEn' ? 'en' : 'zh-CN'
+
+const {
+  description,
+  heroImage,
+  publishDate,
+  title,
+  updatedDate,
+  draft: isDraft,
+  comment: enableComment
+} = data
+
+const socialImage = heroImage
+  ? typeof heroImage.src === 'string'
+    ? heroImage.src
+    : heroImage.src.src
+  : '/covers/rail.webp'
+const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString()
+const primaryColor = data.heroImage?.color ?? 'hsl(var(--primary) / var(--tw-text-opacity))'
+---
+
+<PageLayout
+  meta={{ articleDate, description, ogImage: socialImage, title }}
+  highlightColor={primaryColor}
+  back={localPath(locale, '/blog/all/')}
+>
+  {!!headings.length && <TOC {headings} slot='sidebar' />}
+
+  {!!headings.length && (
+    <details class='mt-6 rounded-xl border border-border px-4 py-3 md:hidden' slot='mobile-sidebar'>
+      <summary class='cursor-pointer text-sm font-medium'>{t.contents}</summary>
+      <ul class='mt-2 max-h-[50vh] space-y-1 overflow-auto text-sm text-muted-foreground'>
+        {headings.map(({ slug, text, depth }) => (
+          <li style={{ paddingInlineStart: `${Math.max(0, depth - 2) * 0.65}rem` }}>
+            <a class='block py-1 hover:text-primary' href={`#${encodeURIComponent(slug)}`}>{text}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+
+  <Hero {data} {remarkPluginFrontmatter} {contentLanguage} slot='header' />
+
+  {locale === 'en' && contentLanguage === 'zh-CN' && (
+    <p class='text-sm text-muted-foreground' data-pagefind-ignore>This post is available in Chinese.</p>
+  )}
+  <div lang={contentLanguage}><slot /></div>
+
+  <Fragment slot='bottom'>
+    {/* Copyright */}
+    <Copyright {data} />
+    {/* Article recommend */}
+    <ArticleBottom collections={posts} {id} class='mt-3 sm:mt-6' />
+    {/* Comment */}
+    {!isDraft && enableComment && <Comment path={data.legacyPath ?? `/blog/${getPostSlug(post)}/`} class='mt-3 sm:mt-6' />}
+  </Fragment>
+
+  <slot name='bottom-sidebar' slot='bottom-sidebar' />
+</PageLayout>
+
+{integ.mediumZoom.enable && <MediumZoom />}

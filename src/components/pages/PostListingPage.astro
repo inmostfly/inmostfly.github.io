@@ -1,0 +1,18 @@
+---
+import PostList from '@/components/pages/PostList.astro'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import { getLocale, messages, taxonomyName } from '@/utils/locale'
+import type { PostListingProps } from '@/utils/post-routes'
+
+type Props = PostListingProps & { kind: 'category' | 'tag' }
+const { page, allPosts, kind } = Astro.props
+const locale = getLocale(Astro.currentLocale)
+const filter = Astro.params[kind]
+const title = kind === 'tag'
+  ? `# ${taxonomyName(locale, filter ?? '')}`
+  : filter && filter !== 'all' ? taxonomyName(locale, filter) : messages(locale).allPosts
+---
+
+<PageLayout meta={{ title }}>
+  <PostList posts={page.data} {allPosts} {title} {page} />
+</PageLayout>

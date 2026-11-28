@@ -1,0 +1,37 @@
+---
+import { PostPreview } from '@/components/pages'
+import { getBlogCollectionForLocale, groupCollectionsByYear, sortMDByDate } from '@/server'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import { getLocale, messages } from '@/utils/locale'
+
+const locale = getLocale(Astro.currentLocale)
+const t = messages(locale)
+const posts = sortMDByDate(await getBlogCollectionForLocale(locale))
+const byYear = groupCollectionsByYear(posts)
+const monthLabel = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Shanghai', month: 'long' })
+const monthNumber = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Shanghai', month: '2-digit' })
+---
+
+<PageLayout meta={{ title: t.archives }}>
+  <main class='mt-6 lg:mt-10' id='content'>
+    <h1 class='mb-6 text-3xl font-semibold'>{t.archives}</h1>
+    {byYear.map(([year, entries]) => {
+      const months = [...new Set(entries.map(post => monthNumber.format(post.data.publishDate)))]
+      return (
+        <section id={`archive-${year}`} class='animate mb-10 scroll-mt-24'>
+          <h2 class='mb-4 text-3xl font-semibold'>{year} <span class='text-sm font-normal text-muted-foreground'>{t.posts(entries.length)}</span></h2>
+          {months.map(month => (
+            <div id={`archive-${year}-${month}`} class='mb-5 scroll-mt-24'>
+              <h3 class='mb-1 text-sm font-medium text-muted-foreground'>
+                {locale === 'en' ? monthLabel.format(new Date(Date.UTC(year, Number(month) - 1, 15))) : `${Number(month)} 月`}
+              </h3>
+              <ul class='flex flex-col'>
+                {entries.filter(post => monthNumber.format(post.data.publishDate) === month).map(post => <PostPreview {post} class='border-0 bg-transparent' />)}
+              </ul>
+            </div>
+          ))}
+        </section>
+      )
+    })}
+  </main>
+</PageLayout>

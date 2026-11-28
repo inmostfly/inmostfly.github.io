@@ -1,0 +1,85 @@
+---
+import BlogStats from '@/components/home/BlogStats.astro'
+import Section from '@/components/home/Section.astro'
+import { Button, Card, Icon, Label } from '@/components/user'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import config from '@/site-config'
+import { getLocale, localPath, messages } from '@/utils/locale'
+
+const locale = getLocale(Astro.currentLocale)
+const t = messages(locale)
+const english = locale === 'en'
+const personal = config.personal
+const profile = english
+  ? {
+      intro: 'My current focus is Bayesian learning. I’m a former competitive programmer and a bronze medalist.',
+      education: 'Education',
+      school: 'Zhengzhou University',
+      degree: 'Artificial Intelligence · Undergraduate student',
+      statistics: 'Blog statistics',
+      more: 'More about me',
+      email: 'Email'
+    }
+  : {
+      intro: '目前主要做贝叶斯学习。退役弱ACMer铜。',
+      education: '教育背景',
+      school: '郑州大学',
+      degree: '人工智能专业 · 本科在读',
+      statistics: '博客统计',
+      more: '更多关于我',
+      email: '邮箱'
+    }
+---
+
+<PageLayout meta={{ title: t.home }} highlightColor='#a3c3d5'>
+  <main class='relative mx-auto w-full max-w-[55rem] pb-3' data-profile-home>
+    <section id='content-header' class='animate mb-10 flex flex-col items-center justify-center gap-4 text-center sm:mb-12 sm:flex-row sm:gap-6 sm:text-start'>
+      <img
+        src='/uploads/avatar-small.webp'
+        alt=''
+        width='256'
+        height='256'
+        fetchpriority='high'
+        class='size-28 shrink-0 rounded-lg border border-border bg-card object-cover p-1 sm:size-36'
+      />
+      <div class='flex flex-col gap-4'>
+        <h1 class='text-3xl font-bold tracking-tight sm:text-4xl'>{config.author}</h1>
+        <div class='flex flex-wrap justify-center gap-1.5 sm:justify-start'>
+          {personal?.githubUsername && (
+            <Label title='GitHub' as='a' href={`https://github.com/${personal.githubUsername}`}>
+              <Icon name='github' class='size-4' slot='icon' />
+            </Label>
+          )}
+          {personal?.email && (
+            <Label title={profile.email} as='a' href={`mailto:${personal.email}`}>
+              <Icon name='email' class='size-4' slot='icon' />
+            </Label>
+          )}
+          <Label title='Codeforces' as='a' href='https://codeforces.com/profile/in_most'>
+            <Icon name='earth' class='size-4' slot='icon' />
+          </Label>
+        </div>
+      </div>
+    </section>
+
+    <div id='content' class='animate flex flex-col gap-9 sm:gap-10'>
+      <Section title={t.about}>
+        <p class='leading-relaxed text-muted-foreground'>{profile.intro}</p>
+        <Button
+          title={profile.more}
+          href={localPath(locale, '/about/')}
+          style='ahead'
+          class='self-start sm:self-end'
+        />
+      </Section>
+
+      <Section title={profile.education}>
+        <Card heading={profile.school} subheading={profile.degree} />
+      </Section>
+
+      <Section title={profile.statistics}>
+        <BlogStats blogStartDate={personal?.blogStartDate} />
+      </Section>
+    </div>
+  </main>
+</PageLayout>

@@ -1,0 +1,16 @@
+{
+  "friends": [
+    {
+      "id_name": "friends",
+      "desc": "友情链接",
+      "link_list": [
+        {
+          "name": "LINUX DO",
+          "link": "https://linux.do/?source=moralok_com",
+          "avatar": "/uploads/links-linux-do.webp",
+          "intro": "新的理想型社区"
+        }
+      ]
+    }
+  ]
+}

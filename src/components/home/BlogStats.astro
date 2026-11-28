@@ -1,0 +1,67 @@
+---
+import { getBlogCollection } from '@/server'
+import { getReadingTime } from '@/utils/reading-time'
+import { getLocale, localPath, messages } from '@/utils/locale'
+import { Icon } from '@/components/user'
+
+interface Props {
+  blogStartDate?: string
+}
+
+const { blogStartDate } = Astro.props
+const locale = getLocale(Astro.currentLocale)
+const english = locale === 'en'
+const lang = english ? 'en' : 'zh-CN'
+const posts = (await getBlogCollection()).filter(post => !post.data.draft)
+const lastUpdated = posts.reduce(
+  (latest, post) => Math.max(latest, (post.data.updatedDate ?? post.data.publishDate).getTime()),
+  0
+)
+const totalWords = posts.reduce((total, post) => total + getReadingTime(post.body ?? '').words, 0)
+const start = blogStartDate ? Date.parse(`${blogStartDate}T00:00:00+08:00`) : NaN
+const daysOnline = Number.isFinite(start) ? Math.max(0, Math.floor((Date.now() - start) / 86_400_000)) : null
+const displayDate = new Intl.DateTimeFormat(lang, {
+  year: 'numeric', month: 'short', day: 'numeric', timeZone: 'Asia/Shanghai'
+})
+const displayCount = new Intl.NumberFormat(lang, { notation: 'compact' })
+const cardClass = 'flex min-w-0 flex-col items-center gap-2 rounded-lg border border-border bg-card px-2 py-4 text-center shadow-sm sm:p-4'
+---
+
+<div class='grid grid-cols-3 gap-2 sm:gap-4' role='group' aria-label={english ? 'Blog statistics' : '博客统计数据'}>
+  <div class={cardClass}>
+    <Icon name='time' class='size-5 text-muted-foreground' />
+    <span class='text-lg font-semibold tabular-nums sm:text-2xl' data-blog-start={daysOnline === null ? undefined : start}>
+      {daysOnline ?? '—'}
+    </span>
+    <span class='text-xs leading-tight text-muted-foreground sm:text-sm'>{english ? 'Days online' : '建站天数'}</span>
+  </div>
+
+  <div class={cardClass}>
+    <Icon name='calendar' class='size-5 text-muted-foreground' />
+    {lastUpdated ? (
+      <time class='text-xs font-medium sm:mt-1 sm:text-sm' datetime={new Date(lastUpdated).toISOString()}>
+        {displayDate.format(lastUpdated)}
+      </time>
+    ) : <span>—</span>}
+    <span class='text-xs leading-tight text-muted-foreground sm:text-sm'>{english ? 'Last updated' : '最近更新'}</span>
+  </div>
+
+  <div class={cardClass}>
+    <Icon name='document' class='size-5 text-muted-foreground' />
+    <span class='text-lg font-semibold tabular-nums sm:text-2xl'>{displayCount.format(totalWords)}</span>
+    <span class='text-xs leading-tight text-muted-foreground sm:text-sm'>{english ? 'Total words' : '总字数'}</span>
+  </div>
+</div>
+
+<a href={localPath(locale, '/blog/all/')} class='mt-2 inline-flex items-center justify-between gap-3 border-t border-border pt-3 text-sm hover:text-primary'>
+  <span>{messages(locale).allPosts}</span>
+  <span class='text-muted-foreground'>{messages(locale).posts(posts.length)} →</span>
+</a>
+
+<script>
+  for (const count of document.querySelectorAll<HTMLElement>('[data-blog-start]')) {
+    const start = Number(count.dataset.blogStart)
+    const days = Math.max(0, Math.floor((Date.now() - start) / 86_400_000))
+    count.textContent = String(days)
+  }
+</script>

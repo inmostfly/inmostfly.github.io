@@ -1,0 +1,133 @@
+---
+import config from '@/site-config'
+import { Icon } from '@/components/user'
+import LanguageSwitch from '@/components/user/LanguageSwitch.astro'
+import { getLocale, localPath, messages, taxonomyName } from '@/utils/locale'
+import { getBlogCollection, getUniqueCategoriesWithCount } from '@/server'
+
+const categories = getUniqueCategoriesWithCount(await getBlogCollection())
+const menu = config.header?.menu ?? []
+const locale = getLocale(Astro.currentLocale)
+const t = messages(locale)
+const englishMenu = new Map([['/blog/all/', t.blog], ['/archives/', t.archives], ['/links/', t.links], ['/about/', t.about]])
+---
+
+<header class='site-header sticky top-3 z-30 mb-9 flex items-center justify-between gap-2 rounded-2xl border border-border bg-background/90 px-3 py-2 shadow-sm backdrop-blur-md sm:top-4 sm:mb-12 sm:px-5'>
+  <a class='shrink-0 text-base font-bold tracking-tight sm:text-xl' href={localPath(locale, '/')}>{config.title}</a>
+  <div class='flex items-center gap-1 sm:gap-2'>
+    <nav aria-label={t.navigation} id='main-menu' class='site-menu items-center gap-1 md:flex'>
+      {menu.map(item => item.link === '/blog/all/' ? (
+        <details class='relative'>
+          <summary class='nav-link flex cursor-pointer list-none items-center gap-1'>
+            {locale === 'en' ? englishMenu.get(item.link) ?? item.title : item.title}<Icon name='chevron-down' class='size-4' />
+          </summary>
+          <div class='blog-menu min-w-36 rounded-xl border border-border bg-background p-1 md:absolute md:start-0 md:top-full md:mt-2 md:shadow-lg'>
+            <a class='dropdown-link' href={localPath(locale, item.link)}>{t.allPosts}</a>
+            {categories.map(([category]) => (
+              <a class='dropdown-link' href={localPath(locale, `/blog/${encodeURIComponent(category)}/`)}>{taxonomyName(locale, category)}</a>
+            ))}
+            <a class='dropdown-link' href={localPath(locale, '/categories/')}>{t.allCategories}</a>
+            <a class='dropdown-link' href={localPath(locale, '/tags/')}>{t.allTags}</a>
+          </div>
+        </details>
+      ) : (
+        <a class='nav-link block' href={localPath(locale, item.link)} aria-current={Astro.url.pathname === localPath(locale, item.link) ? 'page' : undefined}>{locale === 'en' ? englishMenu.get(item.link) ?? item.title : item.title}</a>
+      ))}
+    </nav>
+    <a class='tool-button' href={localPath(locale, '/search/')} aria-label={t.search} title={t.search}>
+      <Icon name='search' class='size-5' />
+    </a>
+    <LanguageSwitch />
+    <button id='toggleDarkMode' class='tool-button' type='button' aria-label={t.appearance} title={t.appearance} data-light={t.light} data-dark={t.dark} data-system={t.system}>
+      <Icon class='system size-5' name='computer' />
+      <Icon class='light hidden size-5' name='sun' />
+      <Icon class='dark hidden size-5' name='moon' />
+    </button>
+    <button id='toggleMenu' class='tool-button md:hidden' type='button' aria-label={t.menu} aria-expanded='false' aria-controls='main-menu'>
+      <Icon class='size-5' name='menu' />
+    </button>
+  </div>
+</header>
+
+<script>
+  import { getTheme, setTheme, showToast } from '@/utils'
+
+  const header = document.querySelector('.site-header')
+  const menu = document.querySelector('#main-menu')
+  const blogMenu = header?.querySelector('details')
+  const toggleMenu = document.querySelector<HTMLButtonElement>('#toggleMenu')
+  const toggleDarkMode = document.querySelector<HTMLButtonElement>('#toggleDarkMode')
+
+  function closeMenus() {
+    blogMenu?.removeAttribute('open')
+    menu?.classList.remove('is-open')
+    toggleMenu?.setAttribute('aria-expanded', 'false')
+  }
+
+  toggleMenu?.addEventListener('click', () => {
+    const isOpen = menu?.classList.toggle('is-open') ?? false
+    toggleMenu.setAttribute('aria-expanded', String(isOpen))
+  })
+
+  document.addEventListener('click', event => {
+    if (event.target instanceof Node && !header?.contains(event.target)) closeMenus()
+  })
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (blogMenu?.open) blogMenu.querySelector('summary')?.focus()
+      else if (menu?.classList.contains('is-open')) toggleMenu?.focus()
+      closeMenus()
+    }
+  })
+
+  if (toggleDarkMode) {
+    toggleDarkMode.dataset.theme = getTheme() ?? 'system'
+    toggleDarkMode.addEventListener('click', () => {
+      const theme = setTheme(undefined, true) ?? 'system'
+      toggleDarkMode.dataset.theme = theme
+      const name = toggleDarkMode.dataset[theme] ?? toggleDarkMode.dataset.system
+      if (name) showToast({ message: name })
+    })
+  }
+</script>
+
+<style>
+  .nav-link, .dropdown-link {
+    @apply rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted hover:text-primary focus-visible:outline;
+  }
+
+  .dropdown-link {
+    display: block;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tool-button {
+    @apply inline-grid size-9 place-items-center rounded-lg border border-border hover:bg-muted hover:text-primary focus-visible:outline;
+  }
+
+  @media (min-width: 768px) {
+    #toggleMenu { display: none; }
+  }
+
+  #toggleDarkMode[data-theme='light'] .light, #toggleDarkMode[data-theme='dark'] .dark {
+    display: block;
+  }
+
+  #toggleDarkMode:is([data-theme='light'], [data-theme='dark']) .system {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .site-menu {
+      display: none;
+    }
+
+    .site-menu.is-open {
+      @apply absolute end-0 start-0 top-full mt-2 grid rounded-xl border border-border bg-background p-2 shadow-lg;
+    }
+  }
+</style>

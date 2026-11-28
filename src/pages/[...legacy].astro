@@ -1,0 +1,61 @@
+---
+import type { GetStaticPaths } from 'astro'
+import { getBlogCollection, getUniqueCategories } from '@/server'
+import config from '@/site-config'
+
+export const getStaticPaths = (async () => {
+  const posts = (await getBlogCollection()).filter(post => !post.data.draft)
+  const categories = getUniqueCategories(posts)
+  const months = new Set(posts.flatMap(post => post.data.legacyPath ? [post.data.legacyPath.slice(1, 8)] : []))
+  const years = new Set([...months].map(month => month.slice(0, 4)))
+  const redirects = new Map<string, string>()
+  for (const post of posts) {
+    if (post.data.legacyPath) {
+      redirects.set(post.data.legacyPath.replace(/^\/|\/$/g, ''), `/blog/${encodeURIComponent(post.id)}/`)
+    }
+  }
+  for (const category of categories) {
+    redirects.set(`categories/${category}`, `/blog/${encodeURIComponent(category)}/`)
+  }
+  for (const year of years) redirects.set(`archives/${year}`, `/archives/#archive-${year}`)
+  for (const month of months) redirects.set(`archives/${month}`, `/archives/#archive-${month.replace('/', '-')}`)
+
+  const size = config.content?.blogPageSize ?? 10
+  for (let page = 2; page <= Math.ceil(posts.length / size); page++) {
+    redirects.set(`page/${page}`, `/blog/all/${page}/`)
+    redirects.set(`archives/page/${page}`, '/archives/')
+  }
+  for (const year of years) {
+    const count = posts.filter(post => post.data.legacyPath?.startsWith(`/${year}/`)).length
+    for (let page = 2; page <= Math.ceil(count / size); page++) {
+      redirects.set(`archives/${year}/page/${page}`, `/archives/#archive-${year}`)
+    }
+  }
+
+  return [...redirects].map(([legacy, href]) => ({ params: { legacy }, props: { href } }))
+}) satisfies GetStaticPaths
+
+interface Props {
+  href: string
+}
+
+const { href } = Astro.props
+---
+
+<!doctype html>
+<html lang='zh-CN'>
+  <head>
+    <meta charset='utf-8' />
+    <meta name='robots' content='noindex' />
+    <link rel='canonical' href={new URL(href, Astro.site)} />
+    <script is:inline define:vars={{ href }}>
+      const destination = new URL(href, location.origin)
+      if (location.hash && !destination.hash) destination.hash = location.hash
+      destination.search = location.search
+      location.replace(destination)
+    </script>
+    <noscript><meta http-equiv='refresh' content={`0; url=${href}`} /></noscript>
+    <title>页面已迁移</title>
+  </head>
+  <body><a href={href}>前往新地址</a></body>
+</html>

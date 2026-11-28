@@ -1,0 +1,39 @@
+---
+import { getLocale, messages } from '@/utils/locale'
+
+const t = messages(getLocale(Astro.currentLocale))
+
+interface Props {
+  currentPage: number
+  lastPage: number
+  url: { current: string }
+}
+
+const { currentPage, lastPage, url } = Astro.props
+const pagePath = url.current.replace(/\/$/, '')
+const base = currentPage > 1 ? pagePath.replace(/\/\d+$/, '') : pagePath
+const middle = Array.from({ length: 5 }, (_, index) => currentPage - 2 + index)
+  .filter(page => page > 1 && page < lastPage)
+const visible = lastPage > 1 ? [1, ...middle, lastPage] : []
+---
+
+{!!visible.length && (
+  <nav class='mt-8 flex flex-wrap items-center justify-center gap-1' aria-label={t.pagination}>
+    {visible.map((page, index) => (
+      <>
+        {index > 0 && page - visible[index - 1] > 1 && <span class='px-2 text-muted-foreground' aria-hidden='true'>…</span>}
+        {page === currentPage ? (
+          <span class='page-link bg-muted font-semibold' aria-current='page'>{page}</span>
+        ) : (
+          <a class='page-link hover:bg-muted' href={page === 1 ? `${base}/` : `${base}/${page}/`} aria-label={t.page(page)}>{page}</a>
+        )}
+      </>
+    ))}
+  </nav>
+)}
+
+<style>
+  .page-link {
+    @apply inline-flex size-9 items-center justify-center rounded-lg text-sm focus-visible:outline;
+  }
+</style>

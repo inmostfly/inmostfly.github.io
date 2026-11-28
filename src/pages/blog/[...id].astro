@@ -1,0 +1,12 @@
+---
+import BlogPostPage from '@/components/pages/BlogPostPage.astro'
+import { postPaths, type PostPageProps } from '@/utils/post-routes'
+
+export async function getStaticPaths() {
+  return postPaths('zh')
+}
+
+type Props = PostPageProps
+---
+
+<BlogPostPage {...Astro.props} />

@@ -1,0 +1,99 @@
+---
+// import { ClientRouter } from 'astro:transitions'
+
+import type { SiteMeta } from '@/types'
+import config from '@/site-config'
+import { getLocale, localPath, pageLanguagePath } from '@/utils/locale'
+
+type Props = SiteMeta
+
+const { articleDate, description, ogImage, title } = Astro.props
+
+const siteTitle = `${title} ${config.titleDelimiter} ${config.title}`
+const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+const langPath = pageLanguagePath(Astro.url.pathname)
+const zhURL = new URL(localPath('zh', langPath), Astro.site)
+const enURL = new URL(localPath('en', langPath), Astro.site)
+const socialImageURL = new URL(ogImage ? ogImage : '/covers/rail.webp', Astro.url).href
+---
+
+<meta charset='utf-8' />
+<meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
+<meta content='IE=edge' http-equiv='X-UA-Compatible' />
+<title>{siteTitle}</title>
+
+{/* Icons / Favicon */}
+<link rel='icon' type='image/jpeg' href={config.favicon ?? '/uploads/sui.jpg'} />
+
+{/* Canonical URL */}
+<link rel='canonical' href={canonicalURL} />
+{langPath === Astro.url.pathname && <>
+  <link rel='alternate' hreflang='zh-CN' href={zhURL} />
+  <link rel='alternate' hreflang='en' href={enURL} />
+  <link rel='alternate' hreflang='x-default' href={zhURL} />
+</>}
+
+{/* Primary Meta Tags */}
+<meta content={siteTitle} name='title' />
+<meta content={description} name='description' />
+<meta content={config.author} name='author' />
+
+{/* Theme Color */}
+<meta content='' name='theme-color' />
+
+{/* Open Graph / Facebook */}
+<meta content={articleDate ? 'article' : 'website'} property='og:type' />
+<meta content={title} property='og:title' />
+<meta content={description} property='og:description' />
+<meta content={canonicalURL} property='og:url' />
+<meta content={config.title} property='og:site_name' />
+<meta content={getLocale(Astro.currentLocale) === 'en' ? 'en_US' : config.locale.attrs} property='og:locale' />
+<meta content={socialImageURL} property='og:image' />
+<meta content='1200' property='og:image:width' />
+<meta content='630' property='og:image:height' />
+{
+  articleDate && (
+    <>
+      <meta content={config.author} property='article:author' />
+      <meta content={articleDate} property='article:published_time' />
+    </>
+  )
+}
+
+{/* Twitter */}
+<meta content='summary_large_image' property='twitter:card' />
+<meta content={canonicalURL} property='twitter:url' />
+<meta content={title} property='twitter:title' />
+<meta content={description} property='twitter:description' />
+<meta content={socialImageURL} property='twitter:image' />
+
+{/* Sitemap */}
+<link href='/sitemap-index.xml' rel='sitemap' />
+
+{/* RSS auto-discovery */}
+<link
+  rel='alternate'
+  type='application/rss+xml'
+  title={config.title}
+  href={`${Astro.site}rss.xml`}
+/>
+
+<link rel='alternate' type='application/atom+xml' title={`${config.title} (Atom)`} href='/atom.xml' />
+<meta content={Astro.generator} name='generator' />
+
+{/* Styles */}
+<link rel='stylesheet' href='/styles/global.css' />
+
+{/* View transitions */}
+<!-- <ClientRouter /> -->
+<!-- <script is:inline>
+  const style = document.createElement('style')
+  style.textContent = `* { transition: none !important; }`
+  document.addEventListener('astro:after-swap', () => {
+    document.head.appendChild(style)
+    setTimeout(() => {
+      style.remove()
+    }, 100)
+  })
+</script> -->
+

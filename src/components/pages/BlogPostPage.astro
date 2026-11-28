@@ -1,0 +1,13 @@
+---
+import { render } from 'astro:content'
+import PostLayout from '@/layouts/BlogPost.astro'
+import type { PostPageProps } from '@/utils/post-routes'
+
+type Props = PostPageProps
+const { post, posts } = Astro.props
+const { Content, headings, remarkPluginFrontmatter } = await render(post)
+---
+
+<PostLayout {post} {posts} {headings} {remarkPluginFrontmatter}>
+  <Content />
+</PostLayout>

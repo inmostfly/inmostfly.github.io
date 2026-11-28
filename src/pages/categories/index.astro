@@ -1,0 +1,24 @@
+---
+import PageLayout from '@/layouts/BaseLayout.astro'
+import { getBlogCollection, getUniqueCategoriesWithCount } from '@/server'
+import { getLocale, localPath, messages, taxonomyName } from '@/utils/locale'
+
+const locale = getLocale(Astro.currentLocale)
+const t = messages(locale)
+const categories = getUniqueCategoriesWithCount(await getBlogCollection())
+---
+
+<PageLayout meta={{ title: t.categories }}>
+  <main id='content' class='animate mt-10'>
+    <h1 class='mb-7 text-3xl font-semibold'>{t.categories}</h1>
+    <ul class='grid gap-3 sm:grid-cols-2 lg:grid-cols-3'>
+      {categories.map(([category, count]) => (
+        <li>
+          <a class='flex justify-between gap-3 rounded-2xl border p-5 hover:bg-muted' href={localPath(locale, `/blog/${encodeURIComponent(category)}/`)}>
+            <span>{taxonomyName(locale, category)}</span><span class='text-muted-foreground'>{t.posts(count)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</PageLayout>

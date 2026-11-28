@@ -1,0 +1,16 @@
+---
+import { Content as ChineseAbout, getHeadings as chineseHeadings } from '../../content/about.md'
+import { Content as EnglishAbout, getHeadings as englishHeadings } from '../../content/about-en.md'
+import { getLocale, messages } from '@/utils/locale'
+import CommonPage from '@/layouts/CommonPage.astro'
+import { Comment } from '@/components/advanced'
+
+const locale = getLocale(Astro.currentLocale)
+const Content = locale === 'en' ? EnglishAbout : ChineseAbout
+const headings = locale === 'en' ? englishHeadings() : chineseHeadings()
+---
+
+<CommonPage title={messages(locale).about} {headings}>
+  <Content />
+  <Comment path='/about/' slot='bottom' />
+</CommonPage>

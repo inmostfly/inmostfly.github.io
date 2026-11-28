@@ -1,0 +1,33 @@
+---
+import { PFSearch } from '@/components/pages'
+import { Button } from '@/components/user'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import { integ } from '@/site-config'
+import { getLocale, localPath, messages } from '@/utils/locale'
+
+const locale = getLocale(Astro.currentLocale)
+const t = messages(locale)
+const meta = { title: t.search, description: t.searchPrompt }
+---
+
+<PageLayout {meta}>
+  <Button title={t.back} href={localPath(locale, '/')} style='back' />
+  <main class='mt-6 lg:mt-10'>
+    <div id='content-header' class='animate'>
+      <h1 class='mb-6 text-3xl font-medium'>{t.search}</h1>
+    </div>
+
+    <div id='content' class='animate'>
+      {
+        integ.pagefind ? (
+          <>
+            <p>{t.searchPrompt}</p>
+            <PFSearch />
+          </>
+        ) : (
+          <p>{t.searchDisabled}</p>
+        )
+      }
+    </div>
+  </main>
+</PageLayout>

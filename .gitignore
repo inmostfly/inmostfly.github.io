@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+/.agents/
+/.codex/
+/.aws/
+/archive/
+/src/content/drafts/

@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro'
+import { getLocale, localPath, pageLanguagePath } from '@/utils/locale'
+
+const target = getLocale(Astro.currentLocale) === 'en' ? 'zh' : 'en'
+const label = target === 'en' ? 'English' : '中文'
+const lang = target === 'en' ? 'en' : 'zh-CN'
+const href = localPath(target, pageLanguagePath(Astro.url.pathname))
+---
+
+<a
+  href={href}
+  hreflang={lang}
+  lang={lang}
+  aria-label={label}
+  title={label}
+  class='inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-border px-2 text-xs font-medium hover:bg-muted hover:text-primary focus-visible:outline'
+  data-language-switch
+>
+  <Icon name='earth' class='hidden size-4 min-[420px]:block' />
+  <span class='min-[420px]:hidden' aria-hidden='true'>{target === 'en' ? 'EN' : label}</span>
+  <span class='hidden min-[420px]:inline'>{label}</span>
+</a>
