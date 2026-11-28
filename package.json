@@ -5,7 +5,9 @@
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build:base": "astro check && astro build",
+    "build": "npm run build:base",
+    "build:github": "npm run build:base",
     "preview": "astro preview",
     "check": "astro check",
     "format": "prettier --write 'src/**/*.{ts,md,mdx,astro}'"
